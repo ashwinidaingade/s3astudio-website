@@ -91,7 +91,7 @@
     }
   });
 
-  // 3. Dynamic Games Catalog & Filter (games.html)
+  // 3. Dynamic Original Games Catalogue (games.html)
   var catalogEl = document.querySelector("[data-games-catalog]");
   if (catalogEl && Array.isArray(window.S3A_GAMES)) {
     var renderGames = function (filter) {
@@ -101,25 +101,26 @@
 
       var html = list.map(function (g) {
         var tags = (g.genre || []).map(function (t) {
-          return '<span class="tag">' + escapeHtml(t) + "</span>";
+          return '<span class="meta-tag">' + escapeHtml(t) + "</span>";
         }).join("");
+        tags += '<span class="meta-tag">Mobile Landscape</span>';
 
         var platforms = Array.isArray(g.platforms) ? g.platforms.map(escapeHtml).join(" &bull; ") : "";
 
         return (
-          '<article class="card game-card card-interactive">' +
-            '<div class="game-card-media">' +
+          '<article class="flagship-panel">' +
+            '<div class="flagship-media">' +
               '<img src="' + escapeHtml(g.cardImage) + '" alt="' + escapeHtml(g.cardImageAlt) + '" loading="lazy" width="800" height="500">' +
             "</div>" +
-            '<div class="game-card-body">' +
-              '<div><span class="pill pill-coral">' + escapeHtml(g.statusLabel) + "</span></div>" +
-              '<h2 style="margin:14px 0 6px;font-size:1.5rem;">' + escapeHtml(g.title) + "</h2>" +
-              '<p style="font-size:0.92rem;color:var(--accent-coral);font-weight:600;margin-bottom:10px;">' + escapeHtml(g.storeTitle) + "</p>" +
+            '<div class="flagship-body">' +
+              '<div><span class="badge badge-coral">' + escapeHtml(g.statusLabel) + "</span></div>" +
+              '<h2 class="flagship-title">' + escapeHtml(g.title) + "</h2>" +
+              '<div class="flagship-sub">' + escapeHtml(g.storeTitle) + "</div>" +
               "<p>" + escapeHtml(g.shortDescription) + "</p>" +
-              '<div class="game-card-tags">' + tags + "</div>" +
-              '<div class="game-card-footer">' +
-                '<span style="font-size:0.86rem;color:var(--text-secondary);">' + platforms + "</span>" +
-                '<a class="btn btn-primary" href="' + escapeHtml(g.detailUrl) + '">View Game</a>' +
+              '<div class="tag-row">' + tags + "</div>" +
+              '<div class="flagship-meta">' +
+                '<span class="platform-label">' + platforms + "</span>" +
+                '<a class="btn btn-coral" href="' + escapeHtml(g.detailUrl) + '">Explore Game &rarr;</a>' +
               "</div>" +
             "</div>" +
           "</article>"
@@ -127,11 +128,14 @@
       }).join("");
 
       html +=
-        '<article class="card card-placeholder">' +
-          '<span class="pill">Creating Our Own Games</span>' +
-          '<h2 style="margin:16px 0 10px;font-size:1.4rem;">More Original Games Ahead</h2>' +
-          '<p style="margin-bottom:0;">S3A Studio creates, owns, and publishes only its own original mobile games across genres. Future titles in development will appear here once announced.</p>' +
-        "</article>";
+        '<div class="roadmap-strip">' +
+          '<div class="roadmap-strip-copy">' +
+            '<span class="badge">Creating Our Own Games</span>' +
+            '<h3>More Original S3A Studio Games Ahead</h3>' +
+            '<p>S3A Studio creates, owns, and publishes only its own original mobile games across genres. Future titles in development will appear here once announced.</p>' +
+          "</div>" +
+          '<a class="btn btn-outline" href="news.html">Development Updates</a>' +
+        "</div>";
 
       catalogEl.innerHTML = html;
     };
@@ -160,6 +164,17 @@
     var lbClose = lightbox.querySelector("[data-lightbox-close]");
     var lastTrigger = null;
 
+    var openLightbox = function (trigger) {
+      lastTrigger = trigger;
+      lbImg.src = trigger.getAttribute("data-screenshot");
+      lbImg.alt = trigger.getAttribute("data-caption") || "Concept preview";
+      lbCaption.textContent = trigger.getAttribute("data-caption") || "";
+      lightbox.classList.add("is-open");
+      lightbox.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      lbClose.focus();
+    };
+
     var closeLightbox = function () {
       if (!lightbox.classList.contains("is-open")) return;
       lightbox.classList.remove("is-open");
@@ -171,16 +186,15 @@
       lastTrigger = null;
     };
 
-    eachNode(document.querySelectorAll("[data-screenshot]"), function (btn) {
-      btn.addEventListener("click", function () {
-        lastTrigger = btn;
-        lbImg.src = btn.getAttribute("data-screenshot");
-        lbImg.alt = btn.getAttribute("data-caption") || "Concept preview";
-        lbCaption.textContent = btn.getAttribute("data-caption") || "";
-        lightbox.classList.add("is-open");
-        lightbox.setAttribute("aria-hidden", "false");
-        document.body.style.overflow = "hidden";
-        lbClose.focus();
+    eachNode(document.querySelectorAll("[data-screenshot]"), function (el) {
+      el.addEventListener("click", function () {
+        openLightbox(el);
+      });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openLightbox(el);
+        }
       });
     });
 
@@ -206,9 +220,9 @@
     contactForm.addEventListener("submit", function (e) {
       e.preventDefault();
       if (isPlaceholderEmail) {
-        statusEl.style.color = "var(--accent-amber)";
+        statusEl.style.color = "#FF9F1C";
         statusEl.textContent =
-          "Direct email contact is currently being configured in assets/js/site-config.js.";
+          "Direct email contact is currently being configured.";
         return;
       }
 
@@ -221,7 +235,7 @@
       var msg = msgInput ? msgInput.value.trim() : "";
 
       if (!name || !msg) {
-        statusEl.style.color = "var(--accent-amber)";
+        statusEl.style.color = "#FF9F1C";
         statusEl.textContent = "Please enter your name and message before opening your email app.";
         return;
       }
@@ -230,7 +244,7 @@
       var body = encodeURIComponent(msg + "\n\nSent from: " + name);
       var mailtoHref = "mailto:" + email + "?subject=" + subject + "&body=" + body;
 
-      statusEl.style.color = "var(--accent-coral)";
+      statusEl.style.color = "#FF5A36";
       statusEl.innerHTML =
         'Opening your email app&hellip; If it does not open automatically, <a href="' +
         escapeHtml(mailtoHref) +

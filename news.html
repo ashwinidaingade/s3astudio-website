@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>News &amp; Updates — S3A Studio</title>
   <meta name="description" content="Official announcements, development logs, and release updates for original games created and published by S3A Studio.">
-  
   <link rel="canonical" href="https://s3astudio.in/news.html">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
@@ -24,20 +23,21 @@
   <meta name="twitter:description" content="Official announcements, development logs, and release updates for original games created and published by S3A Studio.">
   <meta name="twitter:image" content="https://s3astudio.in/assets/images/og-cover.png">
 
-  <!-- Typography -->
+  <!-- Typography: Space Grotesk + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
+  <header class="site-bar">
+    <div class="wrap">
+      <div class="bar-inner">
       <a class="brand-lockup" href="index.html" aria-label="S3A Studio Home">
-        <svg class="brand-mark" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true">
+        <svg class="brand-mark" viewBox="0 0 100 100" width="38" height="38" aria-hidden="true">
           <rect width="100" height="100" rx="20" fill="#161A23" stroke="#262C3A" stroke-width="3"/>
           <g transform="translate(14, 14) scale(0.72)">
             <polygon points="10,12 33,12 33,22 13,22 13,43 27,43 33,49 33,81 26,88 3,88 3,78 23,78 23,53 9,53 3,47 3,19" fill="#F5F7FA"/>
@@ -45,22 +45,22 @@
             <path d="M 78,12 L 91,12 L 98,19 L 98,88 L 89,88 L 89,60 L 80,60 L 80,88 L 71,88 L 71,19 Z M 80,49 L 89,49 L 89,22 L 80,22 Z" fill="#F5F7FA" fill-rule="evenodd"/>
           </g>
         </svg>
-        <span class="brand-text-group">
-          <span class="brand-name">S3A</span>
+        <span class="brand-wordmark">
+          <span class="brand-title">S3A</span>
           <span class="brand-sub">Studio</span>
         </span>
       </a>
 
       <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation" data-nav-toggle>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5F7FA" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
       </button>
 
-      <nav id="primary-navigation" class="nav-menu" aria-label="Primary Navigation" data-nav-menu>
-        <ul class="nav-links">
+      <nav id="primary-navigation" class="nav-drawer" aria-label="Primary Navigation" data-nav-menu>
+        <ul class="nav-list">
           <li><a href="index.html">Home</a></li>
           <li><a href="games.html">Games</a></li>
           <li><a href="about.html">About</a></li>
@@ -68,57 +68,74 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
 
-    <section class="page-hero">
-      <div class="container">
-        <span class="pill">Devlog &amp; Announcements</span>
-        <h1>News &amp; Updates</h1>
-        <p class="section-subtitle">Verified studio announcements and development milestones for original mobile games created by S3A Studio.</p>
+    <section class="subpage-hero grid-backdrop">
+      <div class="wrap">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Devlog &amp; Announcements</span>
+        </div>
+        <h1 class="subpage-h1">News &amp; Updates</h1>
+        <p class="subpage-lead">
+          Verified studio announcements and development milestones for original mobile games created by S3A Studio.
+        </p>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container prose" style="display:flex;flex-direction:column;gap:24px;">
-        <article class="card">
-          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
-            <span class="pill pill-coral">Game Reveal</span>
-            <span style="font-size:0.86rem;color:var(--text-muted);">December 2026</span>
-          </div>
-          <h2 style="margin-top:0;">First Look: Number Overdrive: 3D Math Run</h2>
-          <p>
-            We are actively developing our first original mobile game, <strong>Number Overdrive</strong>. Players guide a running number Core across 3D tracks in mobile landscape mode, collect number cubes, make split-second choices at +, &minus;, &times;, and &divide; math gates, trigger <strong>Surge Overdrive</strong>, and smash through the 15-wall <strong>Vault Finale</strong>.
-          </p>
-          <p style="margin-bottom:18px;">
-            Android will be our first launch platform, followed by iOS through our official developer accounts. Gameplay captures, trailer footage, and store links will be shared here ahead of release.
-          </p>
-          <a class="btn btn-primary" href="games/number-overdrive.html">View Number Overdrive</a>
-        </article>
+    <section class="band">
+      <div class="wrap">
+        <div class="dispatch-list">
+          <article class="dispatch-row">
+            <div class="dispatch-meta">
+              <span class="dispatch-date">December 2026</span>
+              <span class="badge badge-coral">Game Reveal</span>
+            </div>
+            <div class="dispatch-content">
+              <h2>First Look: Number Overdrive: 3D Math Run</h2>
+              <p>
+                We are actively developing our first original mobile game, <strong>Number Overdrive</strong>. Players guide a running number Core across 3D tracks in mobile landscape mode, collect number cubes, make split-second choices at +, &minus;, &times;, and &divide; math gates, trigger <strong>Surge Overdrive</strong>, and smash through the 15-wall <strong>Vault Finale</strong>.
+              </p>
+              <p>
+                Android will be our first launch platform, followed by iOS through our official developer accounts. Gameplay captures, trailer footage, and store links will be shared here ahead of release.
+              </p>
+            </div>
+            <div>
+              <a class="btn btn-coral" href="games/number-overdrive.html">View Game &rarr;</a>
+            </div>
+          </article>
 
-        <article class="card">
-          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
-            <span class="pill">Studio Announcement</span>
-            <span style="font-size:0.86rem;color:var(--text-muted);">December 2026</span>
-          </div>
-          <h2 style="margin-top:0;">Introducing S3A Studio (s3astudio.in)</h2>
-          <p style="margin-bottom:0;">
-            S3A Studio has established its official website at <strong>s3astudio.in</strong> to showcase and promote our own original mobile games—bringing together game details, player support, privacy policies, and verified development updates.
-          </p>
-        </article>
+          <article class="dispatch-row">
+            <div class="dispatch-meta">
+              <span class="dispatch-date">December 2026</span>
+              <span class="badge">Studio Announcement</span>
+            </div>
+            <div class="dispatch-content">
+              <h2>Introducing S3A Studio (s3astudio.in)</h2>
+              <p>
+                S3A Studio has established its official website at <strong>s3astudio.in</strong> to showcase and promote our own original mobile games&mdash;bringing together game details, player support, privacy policies, and verified development updates.
+              </p>
+            </div>
+            <div>
+              <a class="btn btn-outline" href="about.html">About Studio</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
     
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
+    <div class="wrap">
+      <div class="footer-top">
         <div>
           <a class="brand-lockup" href="index.html" aria-label="S3A Studio Home">
-            <svg class="brand-mark" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true">
+            <svg class="brand-mark" viewBox="0 0 100 100" width="38" height="38" aria-hidden="true">
           <rect width="100" height="100" rx="20" fill="#161A23" stroke="#262C3A" stroke-width="3"/>
           <g transform="translate(14, 14) scale(0.72)">
             <polygon points="10,12 33,12 33,22 13,22 13,43 27,43 33,49 33,81 26,88 3,88 3,78 23,78 23,53 9,53 3,47 3,19" fill="#F5F7FA"/>
@@ -126,19 +143,19 @@
             <path d="M 78,12 L 91,12 L 98,19 L 98,88 L 89,88 L 89,60 L 80,60 L 80,88 L 71,88 L 71,19 Z M 80,49 L 89,49 L 89,22 L 80,22 Z" fill="#F5F7FA" fill-rule="evenodd"/>
           </g>
         </svg>
-            <span class="brand-text-group">
-              <span class="brand-name">S3A</span>
+            <span class="brand-wordmark">
+              <span class="brand-title">S3A</span>
               <span class="brand-sub">Studio</span>
             </span>
           </a>
-          <p style="margin-top:16px;max-width:310px;font-size:0.94rem;">
-            An independent game studio focused on creating, owning, and publishing our own original games through our official channels for Android, iOS, and future platforms.
+          <p class="footer-tagline">
+            An independent game studio focused on creating, owning, and publishing our own original mobile games through our official channels for Android, iOS, and future platforms.
           </p>
         </div>
 
         <div>
-          <h3 class="footer-heading">Studio</h3>
-          <ul class="footer-list">
+          <h3 class="footer-col-title">Studio</h3>
+          <ul class="footer-nav">
             <li><a href="index.html">Home</a></li>
             <li><a href="games.html">Games</a></li>
             <li><a href="about.html">About S3A Studio</a></li>
@@ -147,8 +164,8 @@
         </div>
 
         <div>
-          <h3 class="footer-heading">Legal</h3>
-          <ul class="footer-list">
+          <h3 class="footer-col-title">Legal</h3>
+          <ul class="footer-nav">
             <li><a href="privacy-policy.html">Privacy Policy</a></li>
             <li><a href="terms.html">Terms of Use</a></li>
             <li><a href="contact.html">Contact &amp; Support</a></li>
@@ -156,21 +173,21 @@
         </div>
 
         <div>
-          <h3 class="footer-heading">Contact</h3>
-          <p style="font-size:0.92rem;margin-bottom:8px;">Player support &amp; game feedback:</p>
-          <p style="font-size:0.92rem;"><a href="contact.html" data-contact-email>Contact S3A Studio</a></p>
+          <h3 class="footer-col-title">Player Support</h3>
+          <p class="footer-contact-note">Player support &amp; game feedback:</p>
+          <p class="footer-contact-link"><a href="contact.html" data-contact-email>Contact S3A Studio</a></p>
         </div>
       </div>
 
-      <div class="footer-bottom">
+      <div class="footer-base">
         <span>&copy; 2026 S3A Studio. All rights reserved.</span>
-        <span>s3astudio.in</span>
+        <span>Independent Game Studio &bull; s3astudio.in</span>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/site-config.js"></script>
-  <script src="assets/js/games-data.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/site-config.js?v=6"></script>
+  <script src="assets/js/games-data.js?v=6"></script>
+  <script src="assets/js/main.js?v=6"></script>
 </body>
 </html>

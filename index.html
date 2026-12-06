@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>S3A Studio — Independent Game Studio Creating &amp; Publishing Original Games</title>
   <meta name="description" content="S3A Studio is an independent game studio focused on creating, owning, and publishing its own original mobile games for Android and iOS.">
-  
   <link rel="canonical" href="https://s3astudio.in/">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
@@ -24,20 +23,21 @@
   <meta name="twitter:description" content="S3A Studio is an independent game studio focused on creating, owning, and publishing its own original mobile games for Android and iOS.">
   <meta name="twitter:image" content="https://s3astudio.in/assets/images/og-cover.png">
 
-  <!-- Typography -->
+  <!-- Typography: Space Grotesk + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header class="site-header">
-    <div class="container header-inner">
+  <header class="site-bar">
+    <div class="wrap">
+      <div class="bar-inner">
       <a class="brand-lockup" href="index.html" aria-label="S3A Studio Home">
-        <svg class="brand-mark" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true">
+        <svg class="brand-mark" viewBox="0 0 100 100" width="38" height="38" aria-hidden="true">
           <rect width="100" height="100" rx="20" fill="#161A23" stroke="#262C3A" stroke-width="3"/>
           <g transform="translate(14, 14) scale(0.72)">
             <polygon points="10,12 33,12 33,22 13,22 13,43 27,43 33,49 33,81 26,88 3,88 3,78 23,78 23,53 9,53 3,47 3,19" fill="#F5F7FA"/>
@@ -45,22 +45,22 @@
             <path d="M 78,12 L 91,12 L 98,19 L 98,88 L 89,88 L 89,60 L 80,60 L 80,88 L 71,88 L 71,19 Z M 80,49 L 89,49 L 89,22 L 80,22 Z" fill="#F5F7FA" fill-rule="evenodd"/>
           </g>
         </svg>
-        <span class="brand-text-group">
-          <span class="brand-name">S3A</span>
+        <span class="brand-wordmark">
+          <span class="brand-title">S3A</span>
           <span class="brand-sub">Studio</span>
         </span>
       </a>
 
       <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation" data-nav-toggle>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#F5F7FA" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
       </button>
 
-      <nav id="primary-navigation" class="nav-menu" aria-label="Primary Navigation" data-nav-menu>
-        <ul class="nav-links">
+      <nav id="primary-navigation" class="nav-drawer" aria-label="Primary Navigation" data-nav-menu>
+        <ul class="nav-list">
           <li><a href="index.html" aria-current="page">Home</a></li>
           <li><a href="games.html">Games</a></li>
           <li><a href="about.html">About</a></li>
@@ -68,143 +68,175 @@
           <li><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
 
-    <section class="hero">
-      <div class="container hero-grid">
+    <section class="editorial-hero grid-backdrop">
+      <div class="wrap hero-split">
         <div>
-          <span class="pill pill-coral">Independent Game Studio &bull; Our First Original Game</span>
-          <h1 class="hero-title">Number Overdrive</h1>
-          <div class="hero-subname">Number Overdrive: 3D Math Run &mdash; Coming Soon</div>
-          <p class="hero-lead">
-            Our Games, Our Creations. Control a running number Core in mobile landscape gameplay, collect number cubes, dash through +, &minus;, &times;, &divide; math gates, trigger Surge Overdrive, and smash through the 15-wall Vault Finale.
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Independent Game Studio &bull; First Original Game</span>
+          </div>
+          <h1 class="display-h1">Number Overdrive</h1>
+          <div class="hero-sub">Number Overdrive: 3D Math Run &mdash; Coming Soon</div>
+          <p class="hero-copy">
+            Our Games, Our Creations. Guide a running number Core in mobile landscape gameplay, collect number cubes, dash through +, &minus;, &times;, &divide; math gates, unleash Surge Overdrive, and smash through the 15-wall Vault Finale.
           </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="games/number-overdrive.html">Explore Number Overdrive</a>
-            <span class="btn btn-disabled" aria-disabled="true">Android &amp; iOS &mdash; Coming Soon</span>
+          <div class="action-row">
+            <a class="btn btn-coral" href="games/number-overdrive.html">Explore Game &rarr;</a>
+            <span class="btn btn-status" aria-disabled="true">Android &amp; iOS &bull; Coming Soon</span>
           </div>
         </div>
 
-        <div class="hero-media">
-          <img src="assets/images/number-overdrive/hero-placeholder.svg"
-               alt="Number Overdrive: 3D Math Run landscape concept artwork showing 3D track, math gates, and running Core character"
-               width="1280" height="720">
+        <div class="stage-frame">
+          <div class="stage-bar">
+            <span class="stage-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span>Landscape Gameplay &bull; Concept Preview</span>
+          </div>
+          <div class="stage-media">
+            <img src="assets/images/number-overdrive/hero-placeholder.svg"
+                 alt="Number Overdrive: 3D Math Run landscape concept preview showing 3D track, math gates, and running Core character"
+                 width="1280" height="720">
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <span class="pill">Independently Created and Published</span>
-            <h2 class="section-title" style="margin-top:14px;">Creating Our Own Games</h2>
-            <p class="section-subtitle">
-              S3A Studio is an independent game studio focused on creating and publishing original games. We build our own gaming experiences and bring them to players through our official publishing channels.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <article class="card">
-            <span class="pillar-index">01 / ORIGINAL IP</span>
-            <h3>Our Games, Our Creations</h3>
-            <p style="margin-bottom:0;">We create, own, publish, and showcase only our own original games through our Google Play Console and Apple App Store Connect developer accounts and s3astudio.in.</p>
-          </article>
-          <article class="card">
-            <span class="pillar-index">02 / GENRE-INDEPENDENT</span>
-            <h3>Built Across Genres</h3>
-            <p style="margin-bottom:0;">Starting with 3D casual runners and structured to create original puzzles, arcade titles, and fresh mobile concepts across genres in the future.</p>
-          </article>
-          <article class="card">
-            <span class="pillar-index">03 / CRAFT &amp; CLARITY</span>
-            <h3>Accessible Mobile Play</h3>
-            <p style="margin-bottom:0;">Focused on responsive touch controls, clean visual readability, and smooth performance across Android and iOS devices.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-tight">
-      <div class="container">
-        <div class="section-header">
-          <div>
-            <h2 class="section-title">Discover Games by S3A Studio</h2>
-            <p class="section-subtitle">Our first original game, created and owned by S3A Studio, with space to showcase future original creations as they enter development.</p>
-          </div>
-          <a class="btn btn-secondary" href="games.html">All Games</a>
-        </div>
-
-        <div class="grid-2">
-          <article class="card game-card card-interactive">
-            <div class="game-card-media">
-              <img src="assets/images/number-overdrive/card-placeholder.svg"
-                   alt="Number Overdrive landscape concept card artwork" loading="lazy" width="800" height="500">
+    <section class="pillars-band" aria-label="Studio Pillars">
+      <div class="wrap">
+        <div class="pillars-row">
+          <article class="pillar-cell">
+            <div class="pillar-head">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="#FF5A36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+                <line x1="12" y1="22" x2="12" y2="15.5"></line>
+                <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+              </svg>
+              <h3>Our Games, Our Creations</h3>
             </div>
-            <div class="game-card-body">
-              <div><span class="pill pill-coral">Coming Soon</span></div>
-              <h3 style="margin:14px 0 6px;font-size:1.5rem;">Number Overdrive</h3>
-              <p style="font-size:0.92rem;color:var(--accent-coral);font-weight:600;margin-bottom:10px;">Number Overdrive: 3D Math Run</p>
-              <p>An original S3A Studio game. Grow your Core value, pick high-value math gates, unleash Surge Overdrive, and break through 15 finale walls.</p>
-              <div class="game-card-tags">
-                <span class="tag">3D Runner</span>
-                <span class="tag">Casual</span>
-                <span class="tag">Math</span>
-                <span class="tag">Landscape</span>
-              </div>
-              <div class="game-card-footer">
-                <span style="font-size:0.86rem;color:var(--text-secondary);">Android &bull; iOS</span>
-                <a class="btn btn-primary" href="games/number-overdrive.html">Game Details</a>
-              </div>
-            </div>
+            <p>We create, own, publish, and showcase only our own original games through our Google Play Console and Apple App Store Connect accounts and s3astudio.in.</p>
           </article>
 
-          <article class="card card-placeholder">
-            <span class="pill">Future Creations</span>
-            <h3 style="margin:16px 0 10px;font-size:1.4rem;">More Original Games Ahead</h3>
-            <p style="margin-bottom:0;">
-              S3A Studio is a permanent, genre-independent home exclusively for our own games. Future original casual and hyper-casual titles will be announced here once in active development.
-            </p>
+          <article class="pillar-cell">
+            <div class="pillar-head">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="#FF5A36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+              <h3>Genre-Independent Studio</h3>
+            </div>
+            <p>Starting with a 3D casual math runner and built as a long-term independent home for original puzzles, arcade titles, and fresh mobile concepts across genres.</p>
+          </article>
+
+          <article class="pillar-cell">
+            <div class="pillar-head">
+              <svg class="pillar-icon" viewBox="0 0 24 24" fill="none" stroke="#FF5A36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="3"></rect>
+                <line x1="6" y1="12" x2="10" y2="12"></line>
+                <line x1="8" y1="10" x2="8" y2="14"></line>
+                <circle cx="16.5" cy="11" r="1"></circle>
+                <circle cx="18.5" cy="13" r="1"></circle>
+              </svg>
+              <h3>Accessible Mobile Play</h3>
+            </div>
+            <p>Focused on responsive touch controls, clear visual readability, and smooth mobile performance across Android and iOS devices.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-header">
+    <section class="band">
+      <div class="wrap">
+        <div class="band-top">
           <div>
-            <h2 class="section-title">Latest Update</h2>
-            <p class="section-subtitle">Verified development milestones and studio announcements for our original games.</p>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Independently Created &amp; Published</span>
+            </div>
+            <h2 class="band-title">Discover Games by S3A Studio</h2>
+            <p class="band-lead">S3A Studio is an independent game studio focused on creating and publishing original games. We build our own gaming experiences and bring them to players through our official publishing channels.</p>
           </div>
-          <a class="btn btn-secondary" href="news.html">All Updates</a>
+          <a class="btn btn-outline" href="games.html">View All Games</a>
         </div>
 
-        <article class="card">
-          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px;">
-            <span class="pill pill-coral">Game Reveal</span>
-            <span style="font-size:0.86rem;color:var(--text-muted);">December 2026</span>
+        <article class="flagship-panel">
+          <div class="flagship-media">
+            <img src="assets/images/number-overdrive/card-placeholder.svg"
+                 alt="Number Overdrive: 3D Math Run landscape concept preview card" loading="lazy" width="800" height="500">
           </div>
-          <h3 style="margin-bottom:10px;font-size:1.45rem;">Introducing S3A Studio &amp; Number Overdrive</h3>
-          <p style="max-width:740px;">
-            Welcome to the official home of S3A Studio at <strong>s3astudio.in</strong>. We are currently creating our first original mobile game, <strong>Number Overdrive: 3D Math Run</strong>, launching first on Android followed by iOS through our official developer accounts.
-          </p>
-          <a class="btn btn-secondary" href="news.html">Read Update</a>
+          <div class="flagship-body">
+            <div><span class="badge badge-coral">Coming Soon &bull; Concept Preview</span></div>
+            <h3 class="flagship-title">Number Overdrive</h3>
+            <div class="flagship-sub">Number Overdrive: 3D Math Run</div>
+            <p>An original S3A Studio game built for mobile landscape play. Grow your running Core, pick high-value math gates, unleash Surge Overdrive, and break through 15 finale walls.</p>
+            <div class="tag-row">
+              <span class="meta-tag">3D Runner</span>
+              <span class="meta-tag">Casual</span>
+              <span class="meta-tag">Math</span>
+              <span class="meta-tag">Mobile Landscape</span>
+            </div>
+            <div class="flagship-meta">
+              <span class="platform-label">Android (First) &bull; iOS</span>
+              <a class="btn btn-coral" href="games/number-overdrive.html">Game Details &rarr;</a>
+            </div>
+          </div>
         </article>
+
+        <div class="roadmap-strip">
+          <div class="roadmap-strip-copy">
+            <span class="badge">Future Creations</span>
+            <h3>More Original Games Ahead</h3>
+            <p>S3A Studio is a permanent, genre-independent home exclusively for our own games. Future original casual and hyper-casual titles will be announced here once in active development.</p>
+          </div>
+          <a class="btn btn-outline" href="about.html">About S3A Studio</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt band-compact">
+      <div class="wrap">
+        <div class="band-top">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-dot" aria-hidden="true"></span>
+              <span>Studio Dispatch</span>
+            </div>
+            <h2 class="band-title">Latest Update</h2>
+          </div>
+          <a class="text-link" href="news.html">All Development Updates &rarr;</a>
+        </div>
+
+        <div class="dispatch-list">
+          <article class="dispatch-row">
+            <div class="dispatch-meta">
+              <span class="dispatch-date">December 2026</span>
+              <span class="badge badge-coral">Game Reveal</span>
+            </div>
+            <div class="dispatch-content">
+              <h3>Introducing S3A Studio &amp; Number Overdrive</h3>
+              <p>Welcome to the official home of S3A Studio at <strong>s3astudio.in</strong>. We are currently creating our first original mobile game, <strong>Number Overdrive: 3D Math Run</strong>, launching first on Android followed by iOS through our official developer accounts.</p>
+            </div>
+            <div>
+              <a class="btn btn-outline" href="news.html">Read Update</a>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
     
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
+    <div class="wrap">
+      <div class="footer-top">
         <div>
           <a class="brand-lockup" href="index.html" aria-label="S3A Studio Home">
-            <svg class="brand-mark" viewBox="0 0 100 100" width="36" height="36" aria-hidden="true">
+            <svg class="brand-mark" viewBox="0 0 100 100" width="38" height="38" aria-hidden="true">
           <rect width="100" height="100" rx="20" fill="#161A23" stroke="#262C3A" stroke-width="3"/>
           <g transform="translate(14, 14) scale(0.72)">
             <polygon points="10,12 33,12 33,22 13,22 13,43 27,43 33,49 33,81 26,88 3,88 3,78 23,78 23,53 9,53 3,47 3,19" fill="#F5F7FA"/>
@@ -212,19 +244,19 @@
             <path d="M 78,12 L 91,12 L 98,19 L 98,88 L 89,88 L 89,60 L 80,60 L 80,88 L 71,88 L 71,19 Z M 80,49 L 89,49 L 89,22 L 80,22 Z" fill="#F5F7FA" fill-rule="evenodd"/>
           </g>
         </svg>
-            <span class="brand-text-group">
-              <span class="brand-name">S3A</span>
+            <span class="brand-wordmark">
+              <span class="brand-title">S3A</span>
               <span class="brand-sub">Studio</span>
             </span>
           </a>
-          <p style="margin-top:16px;max-width:310px;font-size:0.94rem;">
-            An independent game studio focused on creating, owning, and publishing our own original games through our official channels for Android, iOS, and future platforms.
+          <p class="footer-tagline">
+            An independent game studio focused on creating, owning, and publishing our own original mobile games through our official channels for Android, iOS, and future platforms.
           </p>
         </div>
 
         <div>
-          <h3 class="footer-heading">Studio</h3>
-          <ul class="footer-list">
+          <h3 class="footer-col-title">Studio</h3>
+          <ul class="footer-nav">
             <li><a href="index.html">Home</a></li>
             <li><a href="games.html">Games</a></li>
             <li><a href="about.html">About S3A Studio</a></li>
@@ -233,8 +265,8 @@
         </div>
 
         <div>
-          <h3 class="footer-heading">Legal</h3>
-          <ul class="footer-list">
+          <h3 class="footer-col-title">Legal</h3>
+          <ul class="footer-nav">
             <li><a href="privacy-policy.html">Privacy Policy</a></li>
             <li><a href="terms.html">Terms of Use</a></li>
             <li><a href="contact.html">Contact &amp; Support</a></li>
@@ -242,21 +274,21 @@
         </div>
 
         <div>
-          <h3 class="footer-heading">Contact</h3>
-          <p style="font-size:0.92rem;margin-bottom:8px;">Player support &amp; game feedback:</p>
-          <p style="font-size:0.92rem;"><a href="contact.html" data-contact-email>Contact S3A Studio</a></p>
+          <h3 class="footer-col-title">Player Support</h3>
+          <p class="footer-contact-note">Player support &amp; game feedback:</p>
+          <p class="footer-contact-link"><a href="contact.html" data-contact-email>Contact S3A Studio</a></p>
         </div>
       </div>
 
-      <div class="footer-bottom">
+      <div class="footer-base">
         <span>&copy; 2026 S3A Studio. All rights reserved.</span>
-        <span>s3astudio.in</span>
+        <span>Independent Game Studio &bull; s3astudio.in</span>
       </div>
     </div>
   </footer>
 
-  <script src="assets/js/site-config.js"></script>
-  <script src="assets/js/games-data.js"></script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/site-config.js?v=6"></script>
+  <script src="assets/js/games-data.js?v=6"></script>
+  <script src="assets/js/main.js?v=6"></script>
 </body>
 </html>
