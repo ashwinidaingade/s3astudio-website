@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 112" width="420" height="112" role="img" aria-label="S3A Studio Primary Logo">
+  <g transform="translate(8, 6)">
+    <polygon points="10,12 33,12 33,22 13,22 13,43 27,43 33,49 33,81 26,88 3,88 3,78 23,78 23,53 9,53 3,47 3,19" fill="#FFFFFF"/>
+    <polygon points="38,12 60,12 66,18 66,43 60,49 66,55 66,82 60,88 38,88 38,78 56,78 56,54 44,54 44,44 56,44 56,22 38,22" fill="#FFFFFF"/>
+    <path d="M 78,12 L 91,12 L 98,19 L 98,88 L 89,88 L 89,60 L 80,60 L 80,88 L 71,88 L 71,19 Z M 80,49 L 89,49 L 89,22 L 80,22 Z" fill="#FFFFFF" fill-rule="evenodd"/>
+  </g>
+  <text x="126" y="62" fill="#FFFFFF" font-family="'Space Grotesk', system-ui, -apple-system, sans-serif" font-weight="700" font-size="44" letter-spacing="-1">S3A</text>
+  <text x="128" y="90" fill="#FFFFFF" font-family="'Space Grotesk', system-ui, -apple-system, sans-serif" font-weight="600" font-size="18" letter-spacing="7">STUDIO</text>
+</svg>

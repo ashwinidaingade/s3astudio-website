@@ -112,13 +112,13 @@
               '<img src="' + escapeHtml(g.cardImage) + '" alt="' + escapeHtml(g.cardImageAlt) + '" loading="lazy" width="800" height="500">' +
             "</div>" +
             '<div class="game-card-body">' +
-              '<div><span class="pill pill-amber">' + escapeHtml(g.statusLabel) + "</span></div>" +
+              '<div><span class="pill pill-coral">' + escapeHtml(g.statusLabel) + "</span></div>" +
               '<h2 style="margin:14px 0 6px;font-size:1.5rem;">' + escapeHtml(g.title) + "</h2>" +
-              '<p style="font-size:0.92rem;color:#00E5FF;margin-bottom:10px;">' + escapeHtml(g.storeTitle) + "</p>" +
+              '<p style="font-size:0.92rem;color:var(--accent-coral);font-weight:600;margin-bottom:10px;">' + escapeHtml(g.storeTitle) + "</p>" +
               "<p>" + escapeHtml(g.shortDescription) + "</p>" +
               '<div class="game-card-tags">' + tags + "</div>" +
               '<div class="game-card-footer">' +
-                '<span style="font-size:0.86rem;color:#9BA5BE;">' + platforms + "</span>" +
+                '<span style="font-size:0.86rem;color:var(--text-secondary);">' + platforms + "</span>" +
                 '<a class="btn btn-primary" href="' + escapeHtml(g.detailUrl) + '">View Game</a>' +
               "</div>" +
             "</div>" +
@@ -126,12 +126,11 @@
         );
       }).join("");
 
-      // Future-ready slot card
       html +=
         '<article class="card card-placeholder">' +
-          '<span class="pill">Future Releases</span>' +
-          '<h2 style="margin:16px 0 10px;font-size:1.4rem;">More Mobile Games Ahead</h2>' +
-          '<p style="margin-bottom:0;">S3A Studio is built as a genre-independent publisher. Additional casual and accessible mobile titles will appear here as they enter development.</p>' +
+          '<span class="pill">Creating Our Own Games</span>' +
+          '<h2 style="margin:16px 0 10px;font-size:1.4rem;">More Original Games Ahead</h2>' +
+          '<p style="margin-bottom:0;">S3A Studio creates, owns, and publishes only its own original mobile games across genres. Future titles in development will appear here once announced.</p>' +
         "</article>";
 
       catalogEl.innerHTML = html;
@@ -153,7 +152,7 @@
     });
   }
 
-  // 4. Concept Preview Lightbox (games/number-overdrive.html)
+  // 4. Landscape Concept Preview Lightbox (games/number-overdrive.html)
   var lightbox = document.querySelector("[data-lightbox]");
   if (lightbox) {
     var lbImg = lightbox.querySelector("[data-lightbox-img]");
@@ -209,7 +208,7 @@
       if (isPlaceholderEmail) {
         statusEl.style.color = "var(--accent-amber)";
         statusEl.textContent =
-          "Direct email contact is currently being configured. Please check back shortly.";
+          "Direct email contact is currently being configured in assets/js/site-config.js.";
         return;
       }
 
@@ -218,7 +217,7 @@
       var msgInput = contactForm.querySelector("#sender-message");
 
       var name = nameInput ? nameInput.value.trim() : "";
-      var topic = topicInput ? topicInput.value : "General Inquiry";
+      var topic = topicInput ? topicInput.value : "General Question";
       var msg = msgInput ? msgInput.value.trim() : "";
 
       if (!name || !msg) {
@@ -231,7 +230,7 @@
       var body = encodeURIComponent(msg + "\n\nSent from: " + name);
       var mailtoHref = "mailto:" + email + "?subject=" + subject + "&body=" + body;
 
-      statusEl.style.color = "var(--accent-cyan)";
+      statusEl.style.color = "var(--accent-coral)";
       statusEl.innerHTML =
         'Opening your email app&hellip; If it does not open automatically, <a href="' +
         escapeHtml(mailtoHref) +

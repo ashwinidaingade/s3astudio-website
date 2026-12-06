@@ -1,6 +1,6 @@
 /**
- * S3A Studio — Scalable Game Catalog
- * Add future games as new objects in this array; games.html renders them automatically.
+ * S3A Studio — Original Games Catalogue
+ * Add future original S3A Studio games as new objects in this array; games.html renders them automatically.
  */
 window.S3A_GAMES = [
   {

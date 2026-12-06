@@ -1,14 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <defs>
-    <linearGradient id="s3aGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#00E5FF"/>
-      <stop offset="100%" stop-color="#5B6CFF"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="14" fill="#090B10"/>
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#232A3D" stroke-width="2"/>
-  <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle"
-        font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="24" letter-spacing="-1">
-    <tspan fill="#F4F6FB">S</tspan><tspan fill="url(#s3aGrad)">3</tspan><tspan fill="#F4F6FB">A</tspan>
-  </text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="64" height="64" role="img" aria-label="S3A Studio Monogram">
+  <rect width="100" height="100" rx="20" fill="#0E1015" stroke="#262C3A" stroke-width="3"/>
+  <g transform="translate(14, 14) scale(0.72)">
+    <polygon points="10,12 33,12 33,22 13,22 13,43 27,43 33,49 33,81 26,88 3,88 3,78 23,78 23,53 9,53 3,47 3,19" fill="#F5F7FA"/>
+    <polygon points="38,12 60,12 66,18 66,43 60,49 66,55 66,82 60,88 38,88 38,78 56,78 56,54 44,54 44,44 56,44 56,22 38,22" fill="#FF5A36"/>
+    <path d="M 78,12 L 91,12 L 98,19 L 98,88 L 89,88 L 89,60 L 80,60 L 80,88 L 71,88 L 71,19 Z M 80,49 L 89,49 L 89,22 L 80,22 Z" fill="#F5F7FA" fill-rule="evenodd"/>
+  </g>
 </svg>
