@@ -1,0 +1,5 @@
+# S3A Studio — app-ads.txt Placeholder
+# Replace this file's contents with your verified ad-network publisher lines
+# ONLY after you have active ad-network accounts configured for your published games.
+# Example format (do not uncomment until you have real IDs):
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

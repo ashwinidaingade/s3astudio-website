@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="cbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1220"/>
+      <stop offset="100%" stop-color="#192340"/>
+    </linearGradient>
+    <linearGradient id="caccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF"/>
+      <stop offset="100%" stop-color="#5B6CFF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#cbg)"/>
+  <polygon points="300,120 500,120 720,500 80,500" fill="#101728" stroke="#00E5FF" stroke-opacity="0.35" stroke-width="2"/>
+  <rect x="210" y="170" width="160" height="100" rx="10" fill="#00E5FF" fill-opacity="0.18" stroke="#00E5FF" stroke-width="2.5"/>
+  <text x="290" y="232" text-anchor="middle" fill="#F4F6FB" font-family="system-ui, sans-serif" font-size="38" font-weight="800">+ 25</text>
+  <rect x="430" y="170" width="160" height="100" rx="10" fill="#FF9F1C" fill-opacity="0.18" stroke="#FF9F1C" stroke-width="2.5"/>
+  <text x="510" y="232" text-anchor="middle" fill="#F4F6FB" font-family="system-ui, sans-serif" font-size="38" font-weight="800">× 3</text>
+  <rect x="335" y="315" width="130" height="130" rx="26" fill="url(#caccent)"/>
+  <text x="400" y="395" text-anchor="middle" fill="#090B10" font-family="system-ui, sans-serif" font-size="48" font-weight="900">256</text>
+  <text x="400" y="74" text-anchor="middle" fill="#F4F6FB" font-family="system-ui, sans-serif" font-size="32" font-weight="800" letter-spacing="1.5">NUMBER OVERDRIVE</text>
+  <text x="400" y="102" text-anchor="middle" fill="#00E5FF" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2">3D MATH RUN • CONCEPT ARTWORK</text>
+</svg>

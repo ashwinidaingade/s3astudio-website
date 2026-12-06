@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#090B10"/>
+      <stop offset="55%" stop-color="#12192E"/>
+      <stop offset="100%" stop-color="#0B0F1A"/>
+    </linearGradient>
+    <linearGradient id="track" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1B233A"/>
+      <stop offset="100%" stop-color="#0E1320"/>
+    </linearGradient>
+    <linearGradient id="cyanGate" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#5B6CFF" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="amberCore" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF9F1C"/>
+      <stop offset="100%" stop-color="#FF4D6D"/>
+    </linearGradient>
+    <radialGradient id="horizonGlow" cx="50%" cy="38%" r="42%">
+      <stop offset="0%" stop-color="#00E5FF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#sky)"/>
+  <rect width="1280" height="720" fill="url(#horizonGlow)"/>
+
+  <!-- 15-Wall Vault Finale Silhouette on Horizon -->
+  <g fill="#192138" stroke="#2D395B" stroke-width="1.5">
+    <rect x="550" y="185" width="180" height="65" rx="4"/>
+    <rect x="565" y="165" width="150" height="24" rx="3" fill="#202B48"/>
+    <rect x="580" y="148" width="120" height="20" rx="3" fill="#273558"/>
+  </g>
+  <text x="640" y="224" text-anchor="middle" fill="#FF9F1C" font-family="system-ui, sans-serif" font-size="16" font-weight="800" letter-spacing="2">VAULT FINALE</text>
+
+  <!-- 3D Perspective Track -->
+  <polygon points="520,250 760,250 1120,720 160,720" fill="url(#track)" stroke="#00E5FF" stroke-width="2" stroke-opacity="0.5"/>
+  <line x1="640" y1="250" x2="640" y2="720" stroke="#2D3A5C" stroke-width="2" stroke-dasharray="14 14"/>
+  <line x1="580" y1="250" x2="400" y2="720" stroke="#232A3D" stroke-width="1.5"/>
+  <line x1="700" y1="250" x2="880" y2="720" stroke="#232A3D" stroke-width="1.5"/>
+
+  <!-- Math Gates -->
+  <g>
+    <rect x="355" y="340" width="245" height="145" rx="10" fill="url(#cyanGate)" stroke="#00E5FF" stroke-width="3"/>
+    <text x="477" y="428" text-anchor="middle" fill="#F4F6FB" font-family="system-ui, sans-serif" font-size="56" font-weight="800">× 4</text>
+
+    <rect x="680" y="340" width="245" height="145" rx="10" fill="#FF4D6D" fill-opacity="0.22" stroke="#FF4D6D" stroke-width="3"/>
+    <text x="802" y="428" text-anchor="middle" fill="#F4F6FB" font-family="system-ui, sans-serif" font-size="56" font-weight="800">- 12</text>
+  </g>
+
+  <!-- Collectible Number Cubes -->
+  <g transform="translate(300,535)">
+    <rect width="74" height="74" rx="12" fill="#121622" stroke="#00E5FF" stroke-width="2.5"/>
+    <text x="37" y="47" text-anchor="middle" fill="#00E5FF" font-family="system-ui, sans-serif" font-size="28" font-weight="800">+8</text>
+  </g>
+  <g transform="translate(905,535)">
+    <rect width="74" height="74" rx="12" fill="#121622" stroke="#FF4D6D" stroke-width="2.5"/>
+    <text x="37" y="47" text-anchor="middle" fill="#FF4D6D" font-family="system-ui, sans-serif" font-size="28" font-weight="800">24</text>
+  </g>
+
+  <!-- Running Core Character -->
+  <g transform="translate(570,515)">
+    <ellipse cx="70" cy="145" rx="68" ry="16" fill="#00E5FF" fill-opacity="0.25"/>
+    <rect x="10" y="10" width="120" height="120" rx="24" fill="url(#amberCore)" stroke="#FFF2D6" stroke-width="3"/>
+    <text x="70" y="84" text-anchor="middle" fill="#090B10" font-family="system-ui, sans-serif" font-size="48" font-weight="900">128</text>
+  </g>
+
+  <!-- Placeholder Watermark -->
+  <rect x="28" y="24" width="320" height="36" rx="8" fill="#090B10" fill-opacity="0.82" stroke="#232A3D"/>
+  <text x="188" y="47" text-anchor="middle" fill="#9BA5BE" font-family="system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1">CONCEPT ARTWORK • IN DEVELOPMENT</text>
+</svg>
