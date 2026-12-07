@@ -1,5 +1,5 @@
 /* ==========================================================================
-   S3A Studio — Architectural "Slate & Signal" Design System (v6)
+   S3A Studio — Architectural "Slate & Signal" Design System (v7)
    Pure HTML5 / CSS3 — Zero Frameworks, Zero Build Tools, Zero Recurring Cost
    ========================================================================== */
 
@@ -167,9 +167,17 @@ strong {
 }
 
 .brand-mark {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  object-fit: contain;
   flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.4));
+  transition: transform var(--ease), filter var(--ease);
+}
+.brand-lockup:hover .brand-mark {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 12px rgba(255, 90, 54, 0.36));
 }
 
 .brand-wordmark {
@@ -232,7 +240,7 @@ strong {
 .nav-list a[aria-current="page"] {
   color: var(--ink);
 }
-.nav-list a[aria-current="page"]::after {
+.nav-list a::after {
   content: "";
   position: absolute;
   left: 14px;
@@ -241,9 +249,16 @@ strong {
   height: 2px;
   background: var(--coral);
   border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.nav-list li:last-child a[aria-current="page"]::after {
+.nav-list li:last-child a::after {
   right: 0;
+}
+.nav-list a:hover::after,
+.nav-list a[aria-current="page"]::after {
+  transform: scaleX(1);
 }
 
 .nav-toggle {
@@ -354,6 +369,7 @@ strong {
 .btn-coral:hover {
   background: var(--coral-hover);
   color: var(--slate-950);
+  box-shadow: 0 8px 24px rgba(255, 90, 54, 0.28);
 }
 
 .btn-outline {
@@ -619,11 +635,16 @@ strong {
   border-right: 1px solid var(--line);
   display: flex;
   align-items: center;
+  overflow: hidden;
 }
 .flagship-media img {
   display: block;
   width: 100%;
   height: auto;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.flagship-panel:hover .flagship-media img {
+  transform: scale(1.028);
 }
 
 .flagship-body {
@@ -949,6 +970,10 @@ strong {
   display: block;
   width: 100%;
   height: auto;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.concept-card:hover .concept-media img {
+  transform: scale(1.03);
 }
 
 .concept-caption {
@@ -1484,7 +1509,11 @@ strong {
     font-size: 1.02rem;
     border-radius: var(--r-sm);
   }
-  .nav-list a[aria-current="page"]::after {
+  .brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+  .nav-list a::after {
     display: none;
   }
   .nav-list a[aria-current="page"] {
@@ -1617,5 +1646,135 @@ strong {
   .email-highlight {
     font-size: 0.9rem;
     padding: 10px 12px;
+  }
+}
+
+
+/* ==========================================================================
+   MINIMAL STUDIO MOTION & MICRO-INTERACTIONS (v7)
+   Pure CSS3 GPU-composited transforms + progressive JS scroll reveal
+   ========================================================================== */
+@keyframes s3aFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes s3aStageIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes s3aSignalPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 90, 54, 0.48);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 90, 54, 0);
+  }
+}
+
+/* Subtle breathing signal dot */
+.eyebrow-dot {
+  animation: s3aSignalPulse 3.2s ease-in-out infinite;
+}
+
+/* Staggered above-the-fold hero entrance (only when JS enhances) */
+html.js-anim .editorial-hero .eyebrow,
+html.js-anim .subpage-hero .breadcrumb,
+html.js-anim .subpage-hero .eyebrow {
+  animation: s3aFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+html.js-anim .editorial-hero .display-h1,
+html.js-anim .subpage-hero .subpage-h1 {
+  animation: s3aFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+html.js-anim .editorial-hero .hero-sub,
+html.js-anim .subpage-hero .hero-sub {
+  animation: s3aFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+html.js-anim .editorial-hero .hero-copy,
+html.js-anim .subpage-hero .subpage-lead {
+  animation: s3aFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+html.js-anim .editorial-hero .action-row {
+  animation: s3aFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.26s both;
+}
+html.js-anim .editorial-hero .stage-frame {
+  animation: s3aStageIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both;
+}
+
+/* Progressive scroll-triggered reveal */
+html.js-anim [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.js-anim [data-reveal][data-delay="1"] {
+  transition-delay: 0.08s;
+}
+html.js-anim [data-reveal][data-delay="2"] {
+  transition-delay: 0.16s;
+}
+html.js-anim [data-reveal][data-delay="3"] {
+  transition-delay: 0.24s;
+}
+html.js-anim [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Refined micro-interactions */
+.pillar-cell {
+  transition: background-color var(--ease);
+}
+.pillar-icon {
+  transition: transform var(--ease);
+}
+.pillar-cell:hover .pillar-icon {
+  transform: translateY(-2px);
+}
+
+.text-link {
+  transition: color var(--ease), transform var(--ease);
+}
+.text-link:hover {
+  transform: translateX(3px);
+}
+
+.roadmap-strip {
+  transition: border-color var(--ease);
+}
+.roadmap-strip:hover {
+  border-color: var(--line-strong);
+}
+
+.lightbox.is-open .lightbox-inner {
+  animation: s3aStageIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Respect accessibility motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html.js-anim [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

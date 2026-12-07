@@ -6,8 +6,7 @@ window.S3A_CONFIG = {
   studioName: "S3A Studio",
   publisherCredit: "Published by S3A Studio",
   domain: "https://s3astudio.in",
-  // ACTION REQUIRED BEFORE LAUNCH: Replace with your Gmail address
-  contactEmail: "games2playfreefun@gmail.com",
+  contactEmail: "gamestoplayfreefun@gmail.com",
   // Optional: Add real social URLs when ready (leave empty string "" to keep hidden)
   socials: {
     youtube: "",

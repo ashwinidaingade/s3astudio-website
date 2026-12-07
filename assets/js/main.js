@@ -108,7 +108,7 @@
         var platforms = Array.isArray(g.platforms) ? g.platforms.map(escapeHtml).join(" &bull; ") : "";
 
         return (
-          '<article class="flagship-panel">' +
+          '<article class="flagship-panel" data-reveal>' +
             '<div class="flagship-media">' +
               '<img src="' + escapeHtml(g.cardImage) + '" alt="' + escapeHtml(g.cardImageAlt) + '" loading="lazy" width="800" height="500">' +
             "</div>" +
@@ -128,7 +128,7 @@
       }).join("");
 
       html +=
-        '<div class="roadmap-strip">' +
+        '<div class="roadmap-strip" data-reveal data-delay="1">' +
           '<div class="roadmap-strip-copy">' +
             '<span class="badge">Creating Our Own Games</span>' +
             '<h3>More Original S3A Studio Games Ahead</h3>' +
@@ -252,5 +252,46 @@
 
       window.location.href = mailtoHref;
     });
+  }
+
+  // 6. Minimal Progressive Scroll-Reveal Animations (Respects prefers-reduced-motion)
+  var prefersReduced =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!prefersReduced && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js-anim");
+
+    var revealObserver = new IntersectionObserver(
+      function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -36px 0px" }
+    );
+
+    var observeReveals = function (scope) {
+      eachNode((scope || document).querySelectorAll("[data-reveal]"), function (el) {
+        if (!el.classList.contains("is-visible")) {
+          revealObserver.observe(el);
+        }
+      });
+    };
+
+    observeReveals(document);
+
+    // Re-observe dynamically rendered catalog cards on games.html
+    if (catalogEl) {
+      var origCatalogBtns = document.querySelectorAll("[data-filter]");
+      eachNode(origCatalogBtns, function (btn) {
+        btn.addEventListener("click", function () {
+          observeReveals(catalogEl);
+        });
+      });
+    }
   }
 })();
