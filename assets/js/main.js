@@ -103,14 +103,14 @@
         var tags = (g.genre || []).map(function (t) {
           return '<span class="meta-tag">' + escapeHtml(t) + "</span>";
         }).join("");
-        tags += '<span class="meta-tag">Mobile Landscape</span>';
+        if (g.orientation) tags += '<span class="meta-tag">' + escapeHtml(g.orientation) + '</span>';
 
         var platforms = Array.isArray(g.platforms) ? g.platforms.map(escapeHtml).join(" &bull; ") : "";
 
         return (
           '<article class="flagship-panel" data-reveal>' +
             '<div class="flagship-media">' +
-              '<img src="' + escapeHtml(g.cardImage) + '" alt="' + escapeHtml(g.cardImageAlt) + '" loading="lazy" width="800" height="500">' +
+              '<img src="' + escapeHtml(g.cardImage) + '" alt="' + escapeHtml(g.cardImageAlt) + '" loading="lazy" width="512" height="512">' +
             "</div>" +
             '<div class="flagship-body">' +
               '<div><span class="badge badge-coral">' + escapeHtml(g.statusLabel) + "</span></div>" +
@@ -156,7 +156,7 @@
     });
   }
 
-  // 4. Landscape Concept Preview Lightbox (games/number-overdrive.html)
+  // 4. Gameplay screenshot lightbox (games/number-overdrive.html)
   var lightbox = document.querySelector("[data-lightbox]");
   if (lightbox) {
     var lbImg = lightbox.querySelector("[data-lightbox-img]");
@@ -167,7 +167,7 @@
     var openLightbox = function (trigger) {
       lastTrigger = trigger;
       lbImg.src = trigger.getAttribute("data-screenshot");
-      lbImg.alt = trigger.getAttribute("data-caption") || "Concept preview";
+      lbImg.alt = trigger.getAttribute("data-caption") || "Gameplay screenshot";
       lbCaption.textContent = trigger.getAttribute("data-caption") || "";
       lightbox.classList.add("is-open");
       lightbox.setAttribute("aria-hidden", "false");

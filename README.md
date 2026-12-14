@@ -17,10 +17,10 @@ Static, mobile-first multi-page website for **S3A Studio**—an independent game
 
 1. **`app-ads.txt` (Root, 0 Bytes):** `app-ads.txt` sits at the repository root alongside `index.html` and `CNAME` so GitHub Pages serves it at `https://s3astudio.in/app-ads.txt`. It is intentionally **0 bytes (completely empty)**. Add verified ad-network publisher lines yourself once your ad accounts are active.
 2. **Contact Email (`assets/js/site-config.js`):** Configured as `gamestoplayfreefun@gmail.com`. Updating `contactEmail` here updates the Contact page, Footer, Privacy Policy, and Terms of Use automatically across all nine pages.
-3. **Cache Busting (`?v=7`):** All HTML pages load `style.css?v=7`, JS files, favicons, OG cover, and the new badge logo with `?v=7` so GitHub Pages visitors immediately receive the updated logo, animations, and email without stale browser cache.
+3. **Cache busting** — Game pages reference the updated stylesheet and scripts with `?v=8`.
 4. **Minimal Animations:** Pure CSS3 + progressive `IntersectionObserver` scroll reveals and subtle hover micro-interactions with full `@media (prefers-reduced-motion: reduce)` support and zero external libraries.
 5. **Legal Pages (`privacy-policy.html`, `terms.html`):** Currently cover the static informational website at `s3astudio.in`. Before submitting *Number Overdrive* to Google Play or the Apple App Store, add disclosures for any confirmed third-party SDKs/ad networks, target age audience, and optional in-app purchase terms.
-6. **Number Overdrive Media & Store Links:** Replace the landscape SVG concept previews with final Unity gameplay captures and replace `Coming Soon` store buttons with live Google Play and Apple App Store URLs upon release.
+6. **Number Overdrive: 3D Math Run** — The game page uses the approved feature graphic and six portrait captures from `StoreListing/Screenshots-v2/Phone`. The catalogue uses the 512 px Play icon. Update the store buttons and release status when verified links become available.
 
 ---
 

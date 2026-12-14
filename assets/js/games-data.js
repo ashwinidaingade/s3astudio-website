@@ -9,13 +9,14 @@ window.S3A_GAMES = [
     storeTitle: "Number Overdrive: 3D Math Run",
     status: "coming-soon",
     statusLabel: "Coming Soon",
+    orientation: "Portrait",
     genre: ["3D Runner", "Casual", "Math"],
     platforms: ["Android", "iOS"],
     shortDescription:
-      "Control a running number Core in mobile landscape gameplay, collect cubes, pass through +, −, ×, ÷ math gates, unleash Surge Overdrive, and smash through the 15-wall Vault Finale.",
+      "Drag to steer your glass ball, collect blue cubes and pick the right math gates. Build enough Charge to break all 15 Vault walls and hatch a Numling.",
     detailUrl: "games/number-overdrive.html",
-    cardImage: "assets/images/number-overdrive/card-placeholder.svg",
-    cardImageAlt: "Number Overdrive: 3D Math Run concept artwork",
+    cardImage: "assets/images/number-overdrive/icon.png",
+    cardImageAlt: "Number Overdrive game icon",
     featured: true
   }
 ];
