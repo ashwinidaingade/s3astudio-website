@@ -26,9 +26,9 @@
   <!-- Typography: Space Grotesk + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/css/style.css?v=8">
+  <link rel="stylesheet" href="assets/css/style.css?v=9">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -38,10 +38,7 @@
       <div class="bar-inner">
       <a class="brand-lockup" href="index.html" aria-label="S3A Studio Home">
         <img class="brand-mark" src="assets/images/brand/s3a-logo-badge.png?v=7" alt="" width="44" height="44" decoding="async">
-        <span class="brand-wordmark">
-          <span class="brand-title">S3A</span>
-          <span class="brand-sub">Studio</span>
-        </span>
+        <span class="brand-wordmark">S3A Studio</span>
       </a>
 
       <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation" data-nav-toggle>
@@ -58,7 +55,7 @@
           <li><a href="games.html">Games</a></li>
           <li><a href="about.html">About</a></li>
           <li><a href="news.html" aria-current="page">News</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg> Contact</a></li>
         </ul>
       </nav>
       </div>
@@ -67,60 +64,44 @@
 
   <main id="main-content">
 
-    <section class="subpage-hero grid-backdrop">
+    <section class="subpage-hero">
       <div class="wrap">
-        <div class="eyebrow">
-          <span class="eyebrow-dot" aria-hidden="true"></span>
-          <span>Devlog &amp; Announcements</span>
-        </div>
-        <h1 class="subpage-h1">News &amp; Updates</h1>
-        <p class="subpage-lead">
-          Verified studio announcements and development milestones for original mobile games created by S3A Studio.
-        </p>
+        <div class="eyebrow">News &amp; updates</div>
+        <h1>Studio news</h1>
+        <p>Game reveals, gameplay footage and development updates from S3A Studio.</p>
       </div>
     </section>
-
-    <section class="band">
-      <div class="wrap">
-        <div class="dispatch-list">
-          <article class="dispatch-row" data-reveal>
-            <div class="dispatch-meta">
-              <span class="dispatch-date">December 2026</span>
-              <span class="badge badge-coral">Game Reveal</span>
-            </div>
-            <div class="dispatch-content">
-              <h2>Number Overdrive: 3D Math Run in six screenshots</h2>
-              <p>
-                With 9 Charge, +8 takes you to 17 and ×2 takes you to 18. That single point could be the difference between breaking a Vault wall and stopping one short. See the choice in our first gameplay capture from <strong>Number Overdrive: 3D Math Run</strong>.
-              </p>
-              <p>
-                The gallery also shows Golden Overdrive, a midair coin run and Prismo, a legendary Numling. We’re bringing the game to Android first, with iOS to follow.
-              </p>
-            </div>
-            <div>
-              <a class="btn btn-coral" href="games/number-overdrive.html#screenshots">View Screenshots &rarr;</a>
-            </div>
-          </article>
-
-          <article class="dispatch-row" data-reveal data-delay="1">
-            <div class="dispatch-meta">
-              <span class="dispatch-date">December 2026</span>
-              <span class="badge">Studio Announcement</span>
-            </div>
-            <div class="dispatch-content">
-              <h2>Introducing S3A Studio (s3astudio.in)</h2>
-              <p>
-                S3A Studio has established its official website at <strong>s3astudio.in</strong> to showcase and promote our own original mobile games&mdash;bringing together game details, player support, privacy policies, and verified development updates.
-              </p>
-            </div>
-            <div>
-              <a class="btn btn-outline" href="about.html">About Studio</a>
-            </div>
-          </article>
+    <div class="wrap news-list">
+      <article class="dispatch-row" id="number-surge">
+        <img src="assets/images/number-surge/feature.webp" alt="" width="1024" height="500">
+        <div>
+          <time datetime="2026-12">December 2026</time>
+          <h2>First look at Number Surge</h2>
+          <p>Your gold number is 467. One gate halves it and the other takes away 210. Which one leaves you with more?</p>
+          <p>In our second runner, you swipe between lanes to collect numbers and avoid anything bigger than you. Watch the trailer to see a run reach 2,467 and earn a 5× reward.</p>
+          <a class="text-link" href="games/number-surge.html">Explore Number Surge <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
         </div>
-      </div>
-    </section>
-    
+      </article>
+      <article class="dispatch-row" id="number-overdrive">
+        <img src="assets/images/number-overdrive/feature.webp" alt="" width="1024" height="500">
+        <div>
+          <time datetime="2026-12">December 2026</time>
+          <h2>Number Overdrive in six screenshots</h2>
+          <p>With 9 Charge, +8 takes you to 17 and ×2 takes you to 18. That single point could mean the difference between breaking a Vault wall and stopping one short.</p>
+          <p>See the gate choice, Golden Overdrive, a midair coin run and Prismo, a legendary Numling, in our first gameplay captures.</p>
+          <a class="text-link" href="games/number-overdrive.html#screenshots">View screenshots <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article>
+      <article class="dispatch-row" id="studio">
+        <img src="assets/images/og-cover.png" alt="" width="1024" height="500">
+        <div>
+          <time datetime="2026-12">December 2026</time>
+          <h2>Introducing S3A Studio</h2>
+          <p>Welcome to the home of our original mobile games. You’ll find gameplay guides, release updates and a direct way to reach us with questions or feedback.</p>
+          <a class="text-link" href="about.html">About the studio <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+        </div>
+      </article>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -129,18 +110,13 @@
         <div>
           <a class="brand-lockup" href="index.html" aria-label="S3A Studio Home">
             <img class="brand-mark" src="assets/images/brand/s3a-logo-badge.png?v=7" alt="" width="44" height="44" decoding="async">
-            <span class="brand-wordmark">
-              <span class="brand-title">S3A</span>
-              <span class="brand-sub">Studio</span>
-            </span>
+            <span class="brand-wordmark">S3A Studio</span>
           </a>
-          <p class="footer-tagline">
-            An independent game studio focused on creating, owning, and publishing our own original mobile games through our official channels for Android, iOS, and future platforms.
-          </p>
+          <p class="footer-tagline">An independent studio creating and publishing original mobile games.</p>
         </div>
 
         <div>
-          <h3 class="footer-col-title">Studio</h3>
+          <h2 class="footer-col-title">Studio</h2>
           <ul class="footer-nav">
             <li><a href="index.html">Home</a></li>
             <li><a href="games.html">Games</a></li>
@@ -150,7 +126,7 @@
         </div>
 
         <div>
-          <h3 class="footer-col-title">Legal</h3>
+          <h2 class="footer-col-title">Legal</h2>
           <ul class="footer-nav">
             <li><a href="privacy-policy.html">Privacy Policy</a></li>
             <li><a href="terms.html">Terms of Use</a></li>
@@ -159,21 +135,20 @@
         </div>
 
         <div>
-          <h3 class="footer-col-title">Player Support</h3>
-          <p class="footer-contact-note">Player support &amp; game feedback:</p>
+          <h2 class="footer-col-title">Player Support</h2>
+          <p class="footer-contact-note">Questions or feedback?</p>
           <p class="footer-contact-link"><a href="contact.html" data-contact-email>Contact S3A Studio</a></p>
         </div>
       </div>
 
       <div class="footer-base">
         <span>&copy; 2026 S3A Studio. All rights reserved.</span>
-        <span>Independent Game Studio &bull; s3astudio.in</span>
+        <span><a href="#main-content">Back to top &uarr;</a></span>
       </div>
     </div>
   </footer>
 
   <script src="assets/js/site-config.js?v=7"></script>
-  <script src="assets/js/games-data.js?v=8"></script>
-  <script src="assets/js/main.js?v=8"></script>
+  <script src="assets/js/main.js?v=9"></script>
 </body>
 </html>

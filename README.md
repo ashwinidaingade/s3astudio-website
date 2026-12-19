@@ -1,30 +1,30 @@
-# S3A Studio — Official Website (`https://s3astudio.in/`)
+# S3A Studio website
 
-Static, mobile-first multi-page website for **S3A Studio**—an independent game studio focused on creating, owning, publishing, and promoting only its own original mobile games through our official Google Play Console and Apple App Store Connect developer accounts and `https://s3astudio.in`. Built with pure **HTML5, CSS3, and Vanilla JavaScript** for zero-cost hosting on **GitHub Pages** using the **Slate & Signal (v7)** design system and the **3D Metallic S3A Studio Badge** identity.
+The official S3A Studio site at [s3astudio.in](https://s3astudio.in/) uses static HTML, CSS and JavaScript. GitHub Pages serves the repository root. No build or package installation is required.
 
----
+## Local preview
 
-## Brand & Logo Asset Suite (`assets/images/brand/`)
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open [the local homepage](http://127.0.0.1:8000/). Use HTTP to test video captions and the root-relative links on the custom 404 page.
 
-- **Active Website Badge (Header & Footer):** `s3a-logo-badge.png` (`192×192` Retina transparent-corner PNG)
-- **High-Res 3D Metallic Badge Exports:** `s3a-mark-badge-512.png`, `s3a-mark-badge-1024.png`, `s3a-logo-stacked-1024.png`, `s3a-logo-primary-1200x320.png`
-- **Favicons & Social Share:** `favicon.ico`, `assets/images/favicon-32x32.png`, `assets/images/favicon-48x48.png`, `assets/images/apple-touch-icon.png`, `assets/images/og-cover.png` (`1200×630`)
-- **Vector Reference SVGs:** Preserved in `assets/images/brand/` for print or monochrome use.
+## Games
 
----
+| Game | Detail page | Planned platforms | Screenshots |
+| --- | --- | --- | --- |
+| Number Overdrive | [Guide](games/number-overdrive.html) | Android first, then iOS | 6 |
+| Number Surge | [Guide](games/number-surge.html) | Android | 8 |
 
-## Owner Review & Pre-Store-Launch Checklist
+Both games are in development. Each page links directly to a portrait trailer and full-size screenshots. JavaScript adds a modal viewer with native video controls, English captions, previous and next buttons, arrow keys and Escape. Trailers download on demand.
 
-1. **`app-ads.txt` (Root, 0 Bytes):** `app-ads.txt` sits at the repository root alongside `index.html` and `CNAME` so GitHub Pages serves it at `https://s3astudio.in/app-ads.txt`. It is intentionally **0 bytes (completely empty)**. Add verified ad-network publisher lines yourself once your ad accounts are active.
-2. **Contact Email (`assets/js/site-config.js`):** Configured as `gamestoplayfreefun@gmail.com`. Updating `contactEmail` here updates the Contact page, Footer, Privacy Policy, and Terms of Use automatically across all nine pages.
-3. **Cache busting** — Game pages reference the updated stylesheet and scripts with `?v=8`.
-4. **Minimal Animations:** Pure CSS3 + progressive `IntersectionObserver` scroll reveals and subtle hover micro-interactions with full `@media (prefers-reduced-motion: reduce)` support and zero external libraries.
-5. **Legal Pages (`privacy-policy.html`, `terms.html`):** Currently cover the static informational website at `s3astudio.in`. Before submitting *Number Overdrive* to Google Play or the Apple App Store, add disclosures for any confirmed third-party SDKs/ad networks, target age audience, and optional in-app purchase terms.
-6. **Number Overdrive: 3D Math Run** — The game page uses the approved feature graphic and six portrait captures from `StoreListing/Screenshots-v2/Phone`. The catalogue uses the 512 px Play icon. Update the store buttons and release status when verified links become available.
+- The homepage and [catalogue](games.html) use static game cards so visitors can browse with scripts disabled. Update both pages and the corresponding guide when release plans change. Add verified store links to the guide at launch.
+- Keep artwork in `assets/images/<game-slug>/`. Each game uses its store feature graphic, a WebP cover for the site and 540-pixel-wide WebP screenshot thumbnails. The original phone captures come from the games’ store listing folders.
+- Keep the matching MP4 and English WebVTT files together in `assets/videos/`. The player derives the caption filename by replacing `.mp4` with `.en.vtt`.
+- When adding a game, update the support form options, relevant news, page metadata and `sitemap.xml`.
+- The site uses the studio badge from `assets/images/brand/`, Space Grotesk and Inter from Google Fonts, and a local copy of [Oxanium ExtraBold](assets/fonts/Oxanium-OFL.txt) for the featured title.
 
----
+## Support and publishing
 
-## GitHub Pages Deployment (`s3astudio.in`)
+The contact form prepares a local email draft. To change the support address, update `contactEmail` in `assets/js/site-config.js` and the direct email fallback in `contact.html`.
 
-1. Replace the files in your `s3astudio.in` GitHub Pages repository (`main` branch) with the contents of `s3astudio-website/`, keeping `index.html`, `CNAME` (`s3astudio.in`), and `app-ads.txt` at the repository root.
-2. Confirm **Settings → Pages** deploys from `main` / `/ (root)` with custom domain `s3astudio.in` and **Enforce HTTPS** checked.
+Keep `CNAME`, `app-ads.txt` and `index.html` at the repository root. The ads file contains publisher entries. Preserve those entries unless you have verified replacements. The privacy policy and terms cover this website. Review game-specific disclosures before each store release.
+
+For GitHub Pages, use the root of the `main` branch, the custom domain `s3astudio.in` and HTTPS. Check the mobile menu, game links, captions, gallery navigation and contact draft before publishing.
