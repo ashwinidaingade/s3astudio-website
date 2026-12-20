@@ -1,6 +1,18 @@
 @font-face {
+  font-family: Inter;
+  src: url("../fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("../fonts/space-grotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
   font-family: Oxanium;
-  src: url("../fonts/Oxanium-ExtraBold.ttf") format("truetype");
+  src: url("../fonts/oxanium-display.woff") format("woff");
   font-weight: 800;
   font-display: swap;
 }
@@ -318,14 +330,30 @@ html:has(.viewer[open]) { overflow: hidden; }
   color: white;
 }
 .viewer::backdrop { background: rgba(3,5,14,.95); }
-.viewer img, .viewer video {
+.viewer img {
   width: auto;
   max-width: 100%;
   max-height: calc(100dvh - 145px);
   margin: auto;
   border-radius: 12px;
 }
-.viewer video { max-height: calc(100dvh - 80px); }
+.trailer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.trailer iframe {
+  display: block;
+  width: min(100%, (100vh - 84px) * 9 / 16);
+  width: min(100%, (100dvh - 84px) * 9 / 16);
+  aspect-ratio: 9 / 16;
+  margin-inline: auto;
+  border: none;
+  border-radius: 12px;
+  background: #000;
+}
 .viewer-nav:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; }
 .viewer-nav p { margin: 0; text-align: center; font-size: .9rem; }
 .round, .nav-toggle {

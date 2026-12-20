@@ -25,12 +25,12 @@
     menu.classList.add("enhanced");
   }
 
-  // The links still open the original files if dialogs are unavailable.
+  // Direct links work without JavaScript or dialog support.
   const viewer = document.querySelector("[data-viewer]");
   if (viewer && viewer.showModal) {
     const shots = Array.from(document.querySelectorAll("[data-screenshot]"));
     const image = viewer.querySelector("img");
-    const video = viewer.querySelector("video");
+    const trailer = viewer.querySelector(".trailer");
     const nav = viewer.querySelector(".viewer-nav");
     const caption = nav?.querySelector("p");
     let current = 0;
@@ -42,27 +42,35 @@
       caption.textContent = (current + 1) + " / " + shots.length + " · " + image.alt;
     }
 
+    function showTrailer(link) {
+      // Build the player only after a click, using the Shorts link as the source of truth.
+      const id = link.pathname.split("/").pop();
+      const frame = document.createElement("iframe");
+      frame.title = link.getAttribute("aria-label");
+      frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0";
+      trailer.querySelector("a").href = link.href;
+      trailer.append(frame);
+    }
+
     document.querySelectorAll("[data-screenshot], [data-trailer]").forEach(link => {
       link.addEventListener("click", event => {
         if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-        event.preventDefault();
         const isTrailer = link.hasAttribute("data-trailer");
-        video.hidden = !isTrailer;
+        // Local files cannot provide the HTTP referrer required by the embedded player.
+        if (isTrailer && location.protocol === "file:") return;
+        event.preventDefault();
+        trailer.hidden = !isTrailer;
         if (nav) nav.hidden = image.hidden = isTrailer;
         viewer.setAttribute("aria-label", isTrailer ? "Gameplay trailer" : "Gameplay screenshots");
         if (isTrailer) {
-          const track = document.createElement("track");
-          track.kind = "captions";
-          track.label = "English";
-          track.srclang = "en";
-          track.src = link.href.replace(/\.mp4$/, ".en.vtt");
-          video.replaceChildren(track);
-          video.src = link.href;
+          showTrailer(link);
         } else {
           showShot(shots.indexOf(link));
         }
         viewer.showModal();
-        if (isTrailer) video.play().catch(() => { /* Native controls remain available. */ });
       });
     });
     nav?.querySelector(".prev").addEventListener("click", () => showShot(current - 1));
@@ -77,12 +85,7 @@
       if (event.target === viewer) viewer.close();
     });
     viewer.addEventListener("close", () => {
-      if (!video.hidden) {
-        video.pause();
-        video.removeAttribute("src");
-        video.replaceChildren();
-        video.load();
-      }
+      trailer.querySelector("iframe")?.remove();
       image?.removeAttribute("src");
     });
   }

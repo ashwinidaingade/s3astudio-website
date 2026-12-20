@@ -4,7 +4,7 @@ The official S3A Studio site at [s3astudio.in](https://s3astudio.in/) uses stati
 
 ## Local preview
 
-Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open [the local homepage](http://127.0.0.1:8000/). Use HTTP to test video captions and the root-relative links on the custom 404 page.
+Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and open [the local homepage](http://127.0.0.1:8000/). Use HTTP to test embedded trailers and the root-relative links on the custom 404 page. Opening HTML files directly uses the YouTube links.
 
 ## Games
 
@@ -13,13 +13,13 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and 
 | Number Overdrive | [Guide](games/number-overdrive.html) | Android first, then iOS | 6 |
 | Number Surge | [Guide](games/number-surge.html) | Android | 8 |
 
-Both games are in development. Each page links directly to a portrait trailer and full-size screenshots. JavaScript adds a modal viewer with native video controls, English captions, previous and next buttons, arrow keys and Escape. Trailers download on demand.
+Both games are in development. Each game page links to a YouTube Short and full-size screenshots. Selecting a trailer loads a portrait YouTube player in a dialog. Closing the dialog removes the player. Screenshot previews support the arrow keys and Escape.
 
 - The homepage and [catalogue](games.html) use static game cards so visitors can browse with scripts disabled. Update both pages and the corresponding guide when release plans change. Add verified store links to the guide at launch.
-- Keep artwork in `assets/images/<game-slug>/`. Each game uses its store feature graphic, a WebP cover for the site and 540-pixel-wide WebP screenshot thumbnails. The original phone captures come from the games’ store listing folders.
-- Keep the matching MP4 and English WebVTT files together in `assets/videos/`. The player derives the caption filename by replacing `.mp4` with `.en.vtt`.
+- Keep artwork in `assets/images/<game-slug>/`. Use the PNG feature graphic for social previews, a WebP cover on the site, and 432-pixel-wide WebP thumbnails linked to full-size WebP screenshots.
+- To replace a trailer, update the `data-trailer` link on the game page and on the homepage if the game is featured. Use the format `https://www.youtube.com/shorts/VIDEO_ID`. Manage captions and embedding permissions on YouTube. The player uses `youtube-nocookie.com` and loads only after a click. The direct link also works without JavaScript.
 - When adding a game, update the support form options, relevant news, page metadata and `sitemap.xml`.
-- The site uses the studio badge from `assets/images/brand/`, Space Grotesk and Inter from Google Fonts, and a local copy of [Oxanium ExtraBold](assets/fonts/Oxanium-OFL.txt) for the featured title.
+- Serve all assets locally on initial load. The header and footer share a small WebP badge. The fonts in `assets/fonts/` include Latin variable WOFF2 files from Fontsource for [Inter](assets/fonts/inter-OFL.txt) and [Space Grotesk](assets/fonts/space-grotesk-OFL.txt). The featured title uses an ASCII WOFF subset of [Oxanium ExtraBold](assets/fonts/Oxanium-OFL.txt).
 
 ## Support and publishing
 
