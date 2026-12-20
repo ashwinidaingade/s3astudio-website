@@ -29,17 +29,51 @@
   const viewer = document.querySelector("[data-viewer]");
   if (viewer && viewer.showModal) {
     const shots = Array.from(document.querySelectorAll("[data-screenshot]"));
-    const image = viewer.querySelector("img");
+    const stage = viewer.querySelector(".viewer-shot");
     const trailer = viewer.querySelector(".trailer");
     const nav = viewer.querySelector(".viewer-nav");
     const caption = nav?.querySelector("p");
     let current = 0;
+    let selection = 0;
 
     function showShot(index) {
+      const request = ++selection;
       current = (index + shots.length) % shots.length;
-      image.src = shots[current].href;
-      image.alt = shots[current].querySelector("img").alt;
-      caption.textContent = (current + 1) + " / " + shots.length + " · " + image.alt;
+      const link = shots[current];
+      const thumb = link.querySelector("img");
+      const count = (current + 1) + " / " + shots.length;
+      caption.textContent = count + " · " + thumb.alt;
+
+      // Decode off screen. A late load must never replace a newer selection.
+      const preview = new Image();
+      const full = new Image();
+      full.fetchPriority = "high";
+      full.src = link.href;
+      preview.src = thumb.currentSrc || thumb.src;
+      preview.alt = full.alt = thumb.alt;
+      // Reuse a loaded thumbnail immediately, without a frame of loading text.
+      const cached = thumb.complete && thumb.naturalWidth > 0;
+      if (cached) stage.replaceChildren(preview);
+      else stage.replaceChildren();
+      const ready = preview.decode().then(() => {
+        if (request === selection && !stage.firstChild) stage.replaceChildren(preview);
+      }, () => preview.remove());
+
+      full.decode().then(() => {
+        if (request !== selection) return;
+        stage.replaceChildren(full);
+        // Warm only the two neighboring files after the requested image is ready.
+        for (const offset of [-1, 1]) {
+          const neighbor = new Image();
+          neighbor.fetchPriority = "low";
+          neighbor.src = shots[(current + offset + shots.length) % shots.length].href;
+        }
+      }, async () => {
+        await ready;
+        if (request !== selection) return;
+        if (stage.firstChild) caption.textContent += " (Preview only)";
+        else stage.textContent = "Screenshot unavailable";
+      });
     }
 
     function showTrailer(link) {
@@ -63,7 +97,7 @@
         if (isTrailer && location.protocol === "file:") return;
         event.preventDefault();
         trailer.hidden = !isTrailer;
-        if (nav) nav.hidden = image.hidden = isTrailer;
+        if (nav) nav.hidden = stage.hidden = isTrailer;
         viewer.setAttribute("aria-label", isTrailer ? "Gameplay trailer" : "Gameplay screenshots");
         if (isTrailer) {
           showTrailer(link);
@@ -76,7 +110,7 @@
     nav?.querySelector(".prev").addEventListener("click", () => showShot(current - 1));
     nav?.querySelector(".next").addEventListener("click", () => showShot(current + 1));
     viewer.addEventListener("keydown", event => {
-      if (!image || image.hidden) return;
+      if (!stage || stage.hidden) return;
       if (event.key === "ArrowLeft") showShot(current - 1);
       if (event.key === "ArrowRight") showShot(current + 1);
     });
@@ -85,8 +119,10 @@
       if (event.target === viewer) viewer.close();
     });
     viewer.addEventListener("close", () => {
+      if (viewer.open) return;
+      ++selection;
       trailer.querySelector("iframe")?.remove();
-      image?.removeAttribute("src");
+      stage?.replaceChildren();
     });
   }
 
