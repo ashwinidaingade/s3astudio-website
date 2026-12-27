@@ -12,8 +12,10 @@ Run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root and 
 | --- | --- | --- | --- |
 | Number Overdrive | [Guide](games/number-overdrive.html) | Android first, then iOS | 6 |
 | Number Surge | [Guide](games/number-surge.html) | Android | 8 |
+| WattLatch | [Guide](games/wattlatch.html) | Android | 8 |
+| BerrySnip | [Guide](games/berrysnip.html) | Android | 8 |
 
-Both games are in development. Each game page links to a YouTube Short and full-size screenshots. Selecting a trailer loads a portrait YouTube player in a dialog. Closing the dialog removes the player. Screenshot previews support the arrow keys and Escape.
+All four games are in development. Each game page links to full-size screenshots. Number Overdrive and Number Surge also link to a YouTube Short. Selecting a trailer loads a portrait YouTube player in a dialog. Closing the dialog removes the player. Screenshot previews support the arrow keys and Escape.
 
 - The homepage and [catalogue](games.html) use static game cards so visitors can browse with scripts disabled. Update both pages and the corresponding guide when release plans change. Add verified store links to the guide at launch.
 - Keep artwork in `assets/images/<game-slug>/`. Use the PNG feature graphic for social previews, a WebP cover on the site, and 432-pixel-wide WebP thumbnails linked to full-size WebP screenshots.

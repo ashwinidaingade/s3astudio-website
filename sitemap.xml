@@ -21,6 +21,16 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://s3astudio.in/games/wattlatch.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://s3astudio.in/games/berrysnip.html</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
     <loc>https://s3astudio.in/about.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
