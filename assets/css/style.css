@@ -392,6 +392,12 @@ html:has(.viewer[open]) { overflow: hidden; }
   border-radius: 12px;
   background: #000;
 }
+.viewer.wide { width: min(100%, 1100px); }
+.wide .trailer iframe {
+  width: min(100%, (100vh - 84px) * 16 / 9);
+  width: min(100%, (100dvh - 84px) * 16 / 9);
+  aspect-ratio: 16 / 9;
+}
 .viewer-nav:not([hidden]) { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; }
 .viewer-nav { min-height: 3.9rem; }
 .viewer-nav p { margin: 0; text-align: center; font-size: .9rem; line-height: 1.3rem; }

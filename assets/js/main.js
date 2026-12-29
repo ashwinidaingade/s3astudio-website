@@ -77,9 +77,10 @@
     }
 
     function showTrailer(link) {
-      // Build the player only after a click, using the Shorts link as the source of truth.
-      const id = link.pathname.split("/").pop();
+      // Build the player only after a click. Shorts are portrait, watch links are landscape.
+      const id = new URLSearchParams(link.search).get("v") || link.pathname.split("/").pop();
       const frame = document.createElement("iframe");
+      viewer.classList.toggle("wide", !link.pathname.startsWith("/shorts/"));
       frame.title = link.getAttribute("aria-label");
       frame.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
       frame.allowFullscreen = true;
@@ -122,6 +123,7 @@
       if (viewer.open) return;
       ++selection;
       trailer.querySelector("iframe")?.remove();
+      viewer.classList.remove("wide");
       stage?.replaceChildren();
     });
   }
